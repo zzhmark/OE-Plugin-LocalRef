@@ -42,7 +42,7 @@ extern "C" EXPORT void getLibInfo(Plugin::LibraryInfo* info)
 	Should not be changed to ensure it is always equal to the one used in the latest codebase.
 	The GUI refueses to load plugins with mismatched API versions */
 	info->apiVersion = PLUGIN_API_VER;
-	info->name = "Plugin Library Name"; // <---- update
+	info->name = "Local Reference";
 	info->libVersion = "0.1.0"; // <---- update
 	info->numPlugins = NUM_PLUGINS;
 }
@@ -57,7 +57,7 @@ extern "C" EXPORT int getPluginInfo(int index, Plugin::PluginInfo* info)
 		info->type = Plugin::Type::PROCESSOR;
 
 		//Processor name
-		info->processor.name = "Plugin Name"; //Processor name shown in the GUI
+		info->processor.name = "Local Reference";
 
 		//Type of processor. Can be FILTER, SOURCE, SINK or UTILITY. Specifies where on the processor list will appear
 		info->processor.type = Processor::Type::FILTER;
