@@ -327,7 +327,7 @@ std::vector<ProcessorPlugin::ChannelPosition> ProcessorPlugin::loadProbeGeometry
         return positions;
     }
 
-    if (readProbePositionsFromVar (parsed, positions, errorMessage))
+    if (readProbePositionsFromVar (parsed, positions, numChannels, errorMessage))
     {
         if (positions.size() < static_cast<size_t> (numChannels))
         {
@@ -355,6 +355,7 @@ void ProcessorPlugin::applyDefaultGeometry (std::vector<ChannelPosition>& positi
 
 bool ProcessorPlugin::readProbePositionsFromVar (const var& probeObject,
                                                  std::vector<ChannelPosition>& positions,
+                                                 int numChannels,
                                                  String& errorMessage) const
 {
     if (auto* object = probeObject.getDynamicObject())
@@ -362,7 +363,7 @@ bool ProcessorPlugin::readProbePositionsFromVar (const var& probeObject,
         if (const var* probes = getPropertyIfPresent (object, Identifier ("probes")))
         {
             if (auto* probeArray = probes->getArray(); probeArray != nullptr && ! probeArray->isEmpty())
-                return readProbePositionsFromVar (probeArray->getReference (0), positions, errorMessage);
+                return readProbePositionsFromVar (probeArray->getReference (0), positions, numChannels, errorMessage);
         }
 
         const var* contactPositions = getPropertyIfPresent (object, Identifier ("contact_positions"));
@@ -402,11 +403,8 @@ bool ProcessorPlugin::readProbePositionsFromVar (const var& probeObject,
                 continue;
 
             const int channel = contact < static_cast<int> (deviceChannelIndices.size()) ? deviceChannelIndices[static_cast<size_t> (contact)] : contact;
-            if (channel < 0)
+            if (channel < 0 || channel >= numChannels)
                 continue;
-
-            if (channel >= static_cast<int> (positions.size()))
-                positions.resize (static_cast<size_t> (channel + 1));
 
             positions[static_cast<size_t> (channel)] = { static_cast<float> (xy->getReference (0)),
                                                          static_cast<float> (xy->getReference (1)) };

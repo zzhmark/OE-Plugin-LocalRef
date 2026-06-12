@@ -127,7 +127,7 @@ private:
 
     std::vector<ChannelPosition> loadProbeGeometry (const String& probeFile, int numChannels, String& errorMessage) const;
     void applyDefaultGeometry (std::vector<ChannelPosition>& positions, int numChannels) const;
-    bool readProbePositionsFromVar (const var& probeObject, std::vector<ChannelPosition>& positions, String& errorMessage) const;
+    bool readProbePositionsFromVar (const var& probeObject, std::vector<ChannelPosition>& positions, int numChannels, String& errorMessage) const;
     static const var* getPropertyIfPresent (const DynamicObject* object, const Identifier& propertyName);
 
     std::vector<bool> loadHighImpedanceChannels (const String& impedanceXmlFile,
